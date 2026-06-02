@@ -1,0 +1,28 @@
+﻿  Building 'SebwettKM' with toolset 'WindowsKernelModeDriver10.0' and the 'Universal' target platform.
+  Stamping x64\Release\SebwettKM.inf
+  Stamping [Version] section with DriverVer=05/31/2026,21.58.51.3
+cl : командная строка  warning D9025: переопределение "/WX" на "/WX-"
+  main.c
+  SebwettKM.vcxproj -> C:\Users\ivanb\Downloads\SebwettKM\x64\Release\SebwettKM.sys
+  Done Adding Additional Store
+  Successfully signed: C:\Users\ivanb\Downloads\SebwettKM\x64\Release\SebwettKM.sys
+  
+  Driver is 'Universal'.
+  ........................
+  Signability test complete.
+  
+  Errors:
+  None
+  
+  Warnings:
+  None
+  
+  Catalog generation complete.
+  C:\Users\ivanb\Downloads\SebwettKM\x64\Release\SebwettKM\sebwettkm.cat
+  Set catalog attribute.
+  WdkVersion: 10.0.26100.0
+  Set catalog attribute.
+  WdkAssemblyVersion: 10.0.26100.6584
+  Done Adding Additional Store
+  Successfully signed: C:\Users\ivanb\Downloads\SebwettKM\x64\Release\SebwettKM\sebwettkm.cat
+  

@@ -1,0 +1,62 @@
+;
+; SebwettKM.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System ; TODO: specify appropriate Class
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318} ; TODO: specify appropriate ClassGuid
+Provider    = %ManufacturerName%
+CatalogFile = SebwettKM.cat
+DriverVer = 05/31/2026,21.58.51.3
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+SebwettKM.sys  = 1,,
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64.10.0...16299 ; %13% support introduced in build 16299
+
+[Standard.NTamd64.10.0...16299]
+%SebwettKM.DeviceDesc% = SebwettKM_Device, Root\SebwettKM ; TODO: edit hw-id
+
+[SebwettKM_Device.NT]
+CopyFiles = File_Copy
+
+[File_Copy]
+SebwettKM.sys
+
+;-------------- Service installation
+[SebwettKM_Device.NT.Services]
+AddService = SebwettKM,%SPSVCINST_ASSOCSERVICE%, SebwettKM_Service_Inst
+
+; -------------- SebwettKM driver install sections
+[SebwettKM_Service_Inst]
+DisplayName    = %SebwettKM.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\SebwettKM.sys
+
+[SebwettKM_Device.NT.Wdf]
+KmdfService = SebwettKM, SebwettKM_wdfsect
+
+[SebwettKM_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ManufacturerName = "<Your manufacturer name>" ;TODO: Replace with your manufacturer name
+DiskName = "SebwettKM Installation Disk"
+SebwettKM.DeviceDesc = "SebwettKM Device"
+SebwettKM.SVCDESC = "SebwettKM Service"
